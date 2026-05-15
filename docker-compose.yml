@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  playwright:
+    build: .
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
